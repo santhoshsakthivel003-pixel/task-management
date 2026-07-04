@@ -1,0 +1,61 @@
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.task-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.task-table th {
+  background: #ffd93d;
+  padding: 16px;
+  text-align: left;
+  font-size: 16px;
+}
+
+.task-table td {
+  padding: 16px;
+  border-bottom: 1px solid #eee;
+}
+
+.task-table tr:hover {
+  background: #fafafa;
+}
+
+.no-data {
+  text-align: center;
+  padding: 40px;
+  color: gray;
+}
+
+.status {
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.completed {
+  background: #d4edda;
+  color: #155724;
+}
+
+.pending {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.complete-btn {
+  border: none;
+  background: #ffd93d;
+  padding: 10px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.complete-btn:hover {
+  opacity: 0.9;
+}

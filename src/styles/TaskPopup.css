@@ -1,0 +1,142 @@
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(18, 18, 24, 0.36);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 24px;
+}
+
+.modal-card {
+  width: min(620px, calc(100% - 48px));
+  background: #ffffff;
+  border-radius: 36px;
+  overflow: hidden;
+  box-shadow: 0 32px 96px rgba(16, 16, 20, 0.16);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  background: linear-gradient(90deg, #f8d75a 0%, #f4c649 100%);
+  padding: 28px 26px 24px;
+}
+
+.modal-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.modal-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  background: #fff;
+  color: #1c1c1c;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.modal-header h3 {
+  margin: 0;
+  font-size: 22px;
+  color: #1b1b1b;
+}
+
+.close-btn {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.08);
+  color: #1b1b1b;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.modal-body {
+  padding: 28px 26px 24px;
+}
+
+.modal-field {
+  margin-bottom: 18px;
+}
+
+.modal-field label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 700;
+  color: #1f1f1f;
+}
+
+.modal-card select,
+.modal-card input,
+.modal-card textarea {
+  width: 100%;
+  padding: 16px 18px;
+  border-radius: 18px;
+  border: 1px solid #ebe6d4;
+  background: #fff;
+  font-size: 15px;
+  color: #252525;
+  outline: none;
+}
+
+.modal-card select {
+  appearance: none;
+}
+
+.modal-card input::placeholder,
+.modal-card textarea::placeholder {
+  color: #b0aca3;
+}
+
+.modal-card textarea {
+  min-height: 108px;
+  resize: vertical;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 14px;
+  padding: 0 24px 24px;
+}
+
+.save-btn,
+.cancel-btn {
+  flex: 1;
+  border: none;
+  border-radius: 18px;
+  padding: 16px 0;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  min-width: 140px;
+}
+
+.save-btn {
+  background: linear-gradient(135deg, #f8d75a 0%, #f4c649 100%);
+  color: #1c1c1c;
+  box-shadow: 0 16px 30px rgba(244, 208, 63, 0.2);
+}
+
+.cancel-btn {
+  background: #f1f1f1;
+  color: #4b4b4b;
+}
+
+.save-btn:hover,
+.cancel-btn:hover {
+  transform: translateY(-1px);
+  opacity: 0.96;
+}

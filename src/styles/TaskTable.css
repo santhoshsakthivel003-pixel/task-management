@@ -1,61 +1,79 @@
-.table-container {
+.table-card {
+  background: white;
+  border-radius: 35px;
+  padding: 35px;
   width: 100%;
-  overflow-x: auto;
+  box-sizing: border-box;
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
 }
 
-.task-table {
+.table-card h2 {
+  margin-bottom: 30px;
+  font-size: 35px;
+  
+}
+
+table {
   width: 100%;
   border-collapse: collapse;
 }
 
-.task-table th {
-  background: #ffd93d;
-  padding: 16px;
-  text-align: left;
-  font-size: 16px;
+th {
+  background: #f4d03f;
+  padding: 22px;
+  font-size: 18px;
+  
+  
 }
 
-.task-table td {
-  padding: 16px;
-  border-bottom: 1px solid #eee;
-}
-
-.task-table tr:hover {
-  background: #fafafa;
-}
-
-.no-data {
+td {
+  padding: 22px;
   text-align: center;
-  padding: 40px;
-  color: gray;
+  border-bottom: 1px solid #f1f1f1;
 }
 
-.status {
-  padding: 8px 14px;
+tr:nth-child(even) {
+  background: #fff9df;
+}
+
+.pending {
+  background: #fff3cd;
+  color: #6f5404;
+  padding: 10px 22px;
   border-radius: 20px;
-  font-size: 14px;
   font-weight: bold;
 }
 
 .completed {
   background: #d4edda;
-  color: #155724;
-}
-
-.pending {
-  background: #fff3cd;
-  color: #856404;
-}
-
-.complete-btn {
-  border: none;
-  background: #ffd93d;
-  padding: 10px 18px;
-  border-radius: 10px;
-  cursor: pointer;
+  color: #2c9a45;
+  padding: 10px 22px;
+  border-radius: 20px;
   font-weight: bold;
 }
 
-.complete-btn:hover {
-  opacity: 0.9;
+table button {
+background: #d4edda;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 18px;
+  margin: 0 5px;
+  cursor: pointer;
+}
+.completed-btn {
+  background: #72e88d;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 18px;
+  margin: 0 5px;
+  cursor: pointer;
+}
+.delete-btn {
+  background: #f08585;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 18px;
+  margin: 0 5px;
+  cursor: pointer;
 }

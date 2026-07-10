@@ -1,39 +1,14 @@
-:root {
-  --yellow: #f4d03f;
-  --yellow-soft: #fff3b8;
-  --bg: #fbf7ec;
-  --surface: #ffffff;
-  --surface-muted: #f7f4eb;
-  --text: #1f1f1f;
-  --text-muted: #6b6b6b;
-  --border: rgba(0,0,0,0.08);
-}
-
 * {
-  box-sizing: border-box;
-}
-
-html, body, #root {
   margin: 0;
-  min-height: 100%;
-  background: var(--bg);
-  font-family: 'Inter', sans-serif;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
 }
 
-body {
-  color: var(--text);
-}
-
-.App {
+body,
+html,
+#root {
+  width: 100%;
   min-height: 100vh;
-  background: radial-gradient(circle at top left, rgba(244,208,63,0.18) 0%, rgba(255,255,255,0.95) 38%, var(--bg) 100%);
-}
-
-.badge.pending { background: #ffeaa7; color: #d35400; padding: 5px 10px; border-radius: 10px; }
-.badge.completed { background: #55efc4; color: #00b894; padding: 5px 10px; border-radius: 10px; }
-
-button {
-    cursor: pointer;
-    border-radius: 10px;
-    transition: 0.3s;
+  background: #f5f6fa;
 }

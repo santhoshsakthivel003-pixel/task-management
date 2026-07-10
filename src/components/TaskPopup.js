@@ -1,276 +1,164 @@
-import { useState } from "react";
-import "../styles/Popup.css";
+import React, { useState } from "react";
+import "../styles/TaskPopup.css";
 
 function TaskPopup({
   close,
   onTaskCreated,
   employees,
 }) {
-  const [selectedEmployeeId,
-    setSelectedEmployeeId] =
+  const [employeeId, setEmployeeId] =
     useState("");
 
-  const [projectName,
-    setProjectName] =
+  const [projectName, setProjectName] =
     useState("");
 
-  const [taskName,
-    setTaskName] =
+  const [task, setTask] = useState("");
+
+  const [daysToComplete, setDaysToComplete] =
     useState("");
 
-  const [daysToComplete,
-    setDaysToComplete] =
-    useState("");
-
-  const [error,
-    setError] =
-    useState("");
-
-  const projects = [
-    "Project Alpha",
-    "Project Beta",
-    "Project Gamma",
-    "Project Delta",
-  ];
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-
+  const handleSubmit = () => {
     if (
-      !selectedEmployeeId ||
+      !employeeId ||
       !projectName ||
-      !taskName ||
+      !task ||
       !daysToComplete
     ) {
-      setError(
-        "Please fill all fields"
-      );
+      alert("Please fill all fields");
       return;
     }
 
     const employee =
       employees.find(
-        (emp) =>
-          emp.employeeId ===
-          selectedEmployeeId
+        (e) =>
+          e.employeeId === employeeId
       );
 
     const newTask = {
-      employeeId:
-        selectedEmployeeId,
+      employeeId,
       employeeName:
         employee.employeeName,
-      projectName:
-        projectName,
-      task:
-        taskName,
-      status:
-        "Pending",
-      daysToComplete:
-        parseInt(
-          daysToComplete
-        ),
+      projectName,
+      task,
+      daysToComplete,
+      status: "Pending",
     };
 
     onTaskCreated(newTask);
   };
 
   return (
-    <div
-      className="popup-overlay"
-      onClick={close}
-    >
-      <div
-        className="popup-card"
-        onClick={(e) =>
-          e.stopPropagation()
-        }
-      >
-        <div
-          className="popup-header"
-        >
-          <h3>
+    <div className="popup-overlay">
+      <div className="popup-card">
+        <div className="popup-header">
+          <h2>
             ➕ Create New Task
-          </h3>
+          </h2>
 
           <button
             className="close-btn"
             onClick={close}
           >
-            ✕
+            ❌
           </button>
         </div>
 
-        <form
-          onSubmit={
-            handleSubmit
-          }
-          className="popup-form"
-        >
-          {/* Employee */}
-          <div
-            className="form-group"
+        <div className="popup-body">
+          <label>
+            Employee
+          </label>
+
+          <select
+            value={employeeId}
+            onChange={(e) =>
+              setEmployeeId(
+                e.target.value
+              )
+            }
           >
-            <label>
-              Employee
-            </label>
+            <option value="">
+              Select Employee...
+            </option>
 
-            <select
-              value={
-                selectedEmployeeId
-              }
-              onChange={(e) =>
-                setSelectedEmployeeId(
-                  e.target.value
-                )
-              }
-              className="form-input"
-            >
-              <option value="">
-                Select Employee
-              </option>
+            {employees
+              .filter(
+                (e) =>
+                  e.role !==
+                  "Team Leader"
+              )
+              .map((emp) => (
+                <option
+                  key={
+                    emp.employeeId
+                  }
+                  value={
+                    emp.employeeId
+                  }
+                >
+                  {emp.employeeId} -{" "}
+                  {
+                    emp.employeeName
+                  }
+                </option>
+              ))}
+          </select>
 
-              {employees.map(
-                (emp) => (
-                  <option
-                    key={
-                      emp.employeeId
-                    }
-                    value={
-                      emp.employeeId
-                    }
-                  >
-                    {
-                      emp.employeeId
-                    }
-                    {" - "}
-                    {
-                      emp.employeeName
-                    }
-                  </option>
-                )
-              )}
-            </select>
-          </div>
+          <label>
+            Project Name
+          </label>
 
-          {/* Project */}
-          <div
-            className="form-group"
-          >
-            <label>
-              Project
-            </label>
+          <input
+            type="text"
+            placeholder="Enter project name"
+            value={projectName}
+            onChange={(e) =>
+              setProjectName(
+                e.target.value
+              )
+            }
+          />
 
-            <select
-              value={
-                projectName
-              }
-              onChange={(e) =>
-                setProjectName(
-                  e.target.value
-                )
-              }
-              className="form-input"
-            >
-              <option value="">
-                Select Project
-              </option>
+          <label>
+            Task Name
+          </label>
 
-              {projects.map(
-                (
-                  project
-                ) => (
-                  <option
-                    key={
-                      project
-                    }
-                    value={
-                      project
-                    }
-                  >
-                    {
-                      project
-                    }
-                  </option>
-                )
-              )}
-            </select>
-          </div>
+          <input
+            type="text"
+            placeholder="e.g. API Development"
+            value={task}
+            onChange={(e) =>
+              setTask(
+                e.target.value
+              )
+            }
+          />
 
-          {/* Task */}
-          <div
-            className="form-group"
-          >
-            <label>
-              Task Name
-            </label>
+          <label>
+            Days to Complete
+          </label>
 
-            <input
-              type="text"
-              placeholder="Enter Task"
-              value={
-                taskName
-              }
-              onChange={(e) =>
-                setTaskName(
-                  e.target.value
-                )
-              }
-              className="form-input"
-            />
-          </div>
+          <input
+            type="number"
+            placeholder="Enter number of days"
+            value={
+              daysToComplete
+            }
+            onChange={(e) =>
+              setDaysToComplete(
+                e.target.value
+              )
+            }
+          />
 
-          {/* Days */}
-          <div
-            className="form-group"
-          >
-            <label>
-              Days To Complete
-            </label>
-
-            <input
-              type="number"
-              min="1"
-              placeholder="Days"
-              value={
-                daysToComplete
-              }
-              onChange={(e) =>
-                setDaysToComplete(
-                  e.target.value
-                )
-              }
-              className="form-input"
-            />
-          </div>
-
-          {error && (
-            <div
-              className="error-message"
-            >
-              {error}
-            </div>
-          )}
-
-          <div
-            className="form-buttons"
-          >
-            <button
-              type="submit"
-              className="submit-btn"
-            >
-              Create
-            </button>
-
-            <button
-              type="button"
-              className="cancel-btn"
-              onClick={close}
-            >
-              Cancel
-            </button>
-          </div>
-        </form>
+          <div className="popup-buttons">
+  <button
+    className="save-btn"
+    onClick={handleSubmit}
+  >
+    Submit
+  </button>
+</div>
+        </div>
       </div>
     </div>
   );

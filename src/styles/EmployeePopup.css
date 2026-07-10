@@ -1,0 +1,72 @@
+.employee-popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.employee-popup-card {
+  background: white;
+  width: 430px;
+  max-width: 92vw;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+}
+
+.employee-popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.employee-popup-header h2 {
+  margin: 0;
+}
+
+.employee-close-btn {
+  border: none;
+  background: #f2f2f2;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.employee-popup-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.employee-popup-body label {
+  font-weight: bold;
+}
+
+.employee-popup-body input,
+.employee-popup-body select {
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+.employee-popup-buttons {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 15px;
+}
+
+.employee-save-btn {
+  background: #f4d03f;
+  border: none;
+  padding: 13px 22px;
+  border-radius: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}

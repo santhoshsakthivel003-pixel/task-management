@@ -1,142 +1,132 @@
-.modal-overlay {
+.popup-overlay {
   position: fixed;
-  inset: 0;
-  background: rgba(18, 18, 24, 0.36);
-  backdrop-filter: blur(8px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
-  padding: 24px;
-}
-
-.modal-card {
-  width: min(620px, calc(100% - 48px));
-  background: #ffffff;
-  border-radius: 36px;
-  overflow: hidden;
-  box-shadow: 0 32px 96px rgba(16, 16, 20, 0.16);
-}
-
-.modal-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  background: linear-gradient(90deg, #f8d75a 0%, #f4c649 100%);
-  padding: 28px 26px 24px;
-}
-
-.modal-title-group {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.modal-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 14px;
-  background: #fff;
-  color: #1c1c1c;
-  display: grid;
-  place-items: center;
-  font-size: 22px;
-  font-weight: 800;
-}
-
-.modal-header h3 {
-  margin: 0;
-  font-size: 22px;
-  color: #1b1b1b;
-}
-
-.close-btn {
-  width: 40px;
-  height: 40px;
-  display: grid;
-  place-items: center;
-  border: none;
-  border-radius: 50%;
-  background: rgba(0, 0, 0, 0.08);
-  color: #1b1b1b;
-  font-size: 20px;
-  cursor: pointer;
-}
-
-.modal-body {
-  padding: 28px 26px 24px;
-}
-
-.modal-field {
-  margin-bottom: 18px;
-}
-
-.modal-field label {
-  display: block;
-  margin-bottom: 10px;
-  font-weight: 700;
-  color: #1f1f1f;
-}
-
-.modal-card select,
-.modal-card input,
-.modal-card textarea {
+  top: 0;
+  left: 0;
   width: 100%;
-  padding: 16px 18px;
-  border-radius: 18px;
-  border: 1px solid #ebe6d4;
-  background: #fff;
-  font-size: 15px;
-  color: #252525;
-  outline: none;
-}
+  height: 100%;
+  background: rgba(
+    0,
+    0,
+    0,
+    0.45
+  );
+  backdrop-filter: blur(4px);
 
-.modal-card select {
-  appearance: none;
-}
-
-.modal-card input::placeholder,
-.modal-card textarea::placeholder {
-  color: #b0aca3;
-}
-
-.modal-card textarea {
-  min-height: 108px;
-  resize: vertical;
-}
-
-.modal-buttons {
   display: flex;
-  gap: 14px;
-  padding: 0 24px 24px;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
 }
 
-.save-btn,
-.cancel-btn {
-  flex: 1;
-  border: none;
-  border-radius: 18px;
-  padding: 16px 0;
-  font-size: 15px;
-  font-weight: 700;
-  cursor: pointer;
-  min-width: 140px;
+.popup-card {
+  width: 550px;
+  background: white;
+  border-radius: 30px;
+  overflow: hidden;
+  animation: popup 0.3s ease;
+  box-shadow: 0 15px 40px
+    rgba(0, 0, 0, 0.25);
+}
+
+@keyframes popup {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.popup-header {
+  background: #f4d03f;
+  padding: 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.popup-header h2 {
+  margin: 0;
+  color: #222;
+}
+
+
+
+.popup-body {
+  padding: 30px;
+}
+
+.popup-body label {
+  display: block;
+  margin-top: 18px;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.popup-body input,
+.popup-body select {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #ddd;
+  border-radius: 15px;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+.popup-buttons {
+  display: flex;
+  justify-content: center;
+  margin-top: 25px;
 }
 
 .save-btn {
-  background: linear-gradient(135deg, #f8d75a 0%, #f4c649 100%);
-  color: #1c1c1c;
-  box-shadow: 0 16px 30px rgba(244, 208, 63, 0.2);
+  width: 220px;
+  padding: 14px;
+  border: none;
+  border-radius: 15px;
+  background: #f4d03f;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
 }
 
+.save-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(244, 208, 63, 0.4);
+}
+
+.submit-btn,
 .cancel-btn {
-  background: #f1f1f1;
-  color: #4b4b4b;
+  flex: 1;
+  padding: 15px;
+  border: none;
+  border-radius: 15px;
+  font-size: 17px;
+  cursor: pointer;
 }
 
-.save-btn:hover,
-.cancel-btn:hover {
-  transform: translateY(-1px);
-  opacity: 0.96;
+.submit-btn {
+  background: #f4d03f;
+  font-weight: bold;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+  animation: spin 1000ms linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+  
 }

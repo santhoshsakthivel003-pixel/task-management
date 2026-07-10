@@ -1,3 +1,4 @@
+import React from "react";
 import "../styles/StatsCard.css";
 
 function StatsCard({
@@ -7,14 +8,16 @@ function StatsCard({
 }) {
   return (
     <div className="stats-card">
-      <div className="stats-icon">
+
+      <div className="icon">
         {icon}
       </div>
 
-      <div className="stats-content">
-        <h2>{value}</h2>
-        <p>{title}</p>
+      <div>
+        <h3>{title}</h3>
+        <h1>{value}</h1>
       </div>
+
     </div>
   );
 }

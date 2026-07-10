@@ -1,66 +1,37 @@
+import React from "react";
 import "../styles/Navbar.css";
 
-function Navbar({user}) {
+function Navbar({
+  user,
+  openPopup,
+  openEmployeePopup,
+}) {
+  return (
+    <div className="navbar">
+      <div>
+        <h1>
+          Welcome, {user.employeeName}!
+        </h1>
 
-return (
+        <p>
+          {user.role} {" • "} {user.department}
+        </p>
+      </div>
 
-<div className="top-navbar">
+      {user.role === "Team Leader" && (
+        <div className="navbar-actions">
+          
 
-
-<div className="search-box">
-
-🔍
-
-<input 
-placeholder="Search tasks..."
-/>
-
-</div>
-
-
-
-<div className="nav-right">
-
-
-<div className="notification">
-
-🔔
-
-<span>3</span>
-
-</div>
-
-
-
-<div className="profile">
-
-
-<div className="profile-avatar">
-
-{user?.name?.charAt(0)}
-
-</div>
-
-
-<div>
-
-<h4>{user?.name}</h4>
-
-<p>{user?.role}</p>
-
-</div>
-
-
-</div>
-
-
-</div>
-
-
-</div>
-
-);
-
+          <button
+            className="create-btn"
+            onClick={openPopup}
+          >
+            + Create Task
+          </button>
+        </div>
+      )}
+    </div>
+  );
 }
 
 export default Navbar;

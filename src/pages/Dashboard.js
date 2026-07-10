@@ -1,85 +1,139 @@
-import React, { useState, useEffect, useCallback } from 'react';
-import Sidebar from '../components/Sidebar';
-import StatsCard from '../components/StatsCard';
-import TaskTable from '../components/TaskTable';
-import TaskPopup from '../components/TaskPopup';
-import api from '../services/api';
-import { employees } from '../data/data';
-import '../styles/Dashboard.css';
+import React, {
+  useEffect,
+  useState,
+} from "react";
+import API from "../services/api";
 
-const Dashboard = ({ onLogout }) => {
-    const user = JSON.parse(localStorage.getItem('user'));
-    const [tasks, setTasks] = useState([]);
-    const [showPopup, setShowPopup] = useState(false);
+import Sidebar from "../components/Sidebar";
+import Navbar from "../components/Navbar";
+import StatsCard from "../components/StatsCard";
+import TaskTable from "../components/TaskTable";
+import TaskPopup from "../components/TaskPopup";
+import EmployeePopup from "../components/EmployeePopup";
 
-    const fetchTasks = useCallback(async () => {
-        try {
-            const response = await api.get('/tasks');
-            const data = user.role === 'Team Leader'
-                ? response.data
-                : response.data.filter(t => t.employeeId === user.employeeId);
-            setTasks(data);
-        } catch (err) {
-            console.error('Error fetching tasks', err);
-        }
-    }, [user.role, user.employeeId]);
+import "../styles/Dashboard.css";
 
-    useEffect(() => {
-        fetchTasks();
-    }, [fetchTasks]);
+function Dashboard() {
+  const user = JSON.parse(
+    localStorage.getItem("user")
+  );
 
-    const stats = {
-        total: tasks.length,
-        completed: tasks.filter(t => t.status === 'Completed').length,
-        pending: tasks.filter(t => t.status === 'Pending').length
-    };
+  const [tasks, setTasks] = useState([]);
+  const [employees, setEmployees] = useState([]);
+  const [showPopup, setShowPopup] = useState(false);
+  const [showEmployeePopup, setShowEmployeePopup] = useState(false);
 
-    return (
-        <div className="dashboard-container">
-            <Sidebar />
-            <div className="main-content">
-                <header className="dashboard-header">
-                    <div>
-                        <h1>Welcome, {user.employeeName}</h1>
-                        <p>{user.role} • {user.department}</p>
-                    </div>
-                    <div className="header-actions">
-                        {user.role === 'Team Leader' && (
-                            <button className="create-btn" onClick={() => setShowPopup(true)}>+ Create Task</button>
-                        )}
-                        <button className="logout-btn" onClick={onLogout}>Logout</button>
-                    </div>
-                </header>
+  useEffect(() => {
+    loadEmployees();
+    loadTasks();
+  }, []);
 
-                <div className="stats-row">
-                    <StatsCard title="Total Tasks" value={stats.total} />
-                    <StatsCard title="Completed Tasks" value={stats.completed} />
-                    <StatsCard title="Pending Tasks" value={stats.pending} />
-                </div>
+  const loadEmployees = async () => {
+    const res = await API.get("/employees");
+    setEmployees(res.data);
+  };
 
-                <section className="task-section">
-                    <h3>Team Tasks</h3>
-                    <TaskTable tasks={tasks} refreshTasks={fetchTasks} userRole={user.role} />
-                </section>
-                
-                {showPopup && (
-                    <TaskPopup
-                        close={() => setShowPopup(false)}
-                        onTaskCreated={async (newTask) => {
-                            try {
-                                await api.post('/tasks', newTask);
-                                fetchTasks();
-                                setShowPopup(false);
-                            } catch (err) {
-                                console.error('Error creating task', err);
-                            }
-                        }}
-                        employees={employees}
-                    />
-                )}
-            </div>
+  const loadTasks = async () => {
+    const res = await API.get("/tasks");
+
+    if (user.role === "Team Leader") {
+      setTasks(res.data);
+    } else {
+      setTasks(
+        res.data.filter(
+          (task) => task.employeeId === user.employeeId
+        )
+      );
+    }
+  };
+
+  const handleTaskCreated = async (newTask) => {
+    await API.post("/tasks", newTask);
+
+    loadTasks();
+    setShowPopup(false);
+  };
+
+  const handleEmployeeCreated = async (newEmployee) => {
+    await API.post("/employees", newEmployee);
+
+    loadEmployees();
+    setShowEmployeePopup(false);
+  };
+
+  const completeTask = async (id) => {
+    await API.put(`/tasks/${id}/complete`);
+    loadTasks();
+  };
+
+  const deleteTask = async (id) => {
+    await API.delete(`/tasks/${id}`);
+    loadTasks();
+  };
+
+  const totalTasks = tasks.length;
+  const completedTasks = tasks.filter(
+    (t) => t.status === "Completed"
+  ).length;
+  const pendingTasks = tasks.filter(
+    (t) => t.status === "Pending"
+  ).length;
+
+  return (
+    <div className="dashboard">
+      <Sidebar />
+
+      <div className="dashboard-content">
+        <Navbar
+          user={user}
+          openPopup={() => setShowPopup(true)}
+          openEmployeePopup={() => setShowEmployeePopup(true)}
+        />
+
+        <div className="stats-row">
+          <StatsCard
+            title="Total Tasks"
+            value={totalTasks}
+            icon="📋"
+          />
+
+          <StatsCard
+            title="Completed"
+            value={completedTasks}
+            icon="✅"
+          />
+
+          <StatsCard
+            title="Pending"
+            value={pendingTasks}
+            icon="⏳"
+          />
         </div>
-    );
-};
+
+        <TaskTable
+          tasks={tasks}
+          user={user}
+          completeTask={completeTask}
+          deleteTask={deleteTask}
+        />
+      </div>
+
+      {showPopup && (
+        <TaskPopup
+          employees={employees}
+          close={() => setShowPopup(false)}
+          onTaskCreated={handleTaskCreated}
+        />
+      )}
+
+      {showEmployeePopup && (
+        <EmployeePopup
+          close={() => setShowEmployeePopup(false)}
+          onEmployeeCreated={handleEmployeeCreated}
+        />
+      )}
+    </div>
+  );
+}
 
 export default Dashboard;
